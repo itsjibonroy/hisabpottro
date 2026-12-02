@@ -53,7 +53,9 @@ const printBtn = document.getElementById('printBtn');
 const saveImgBtn = document.getElementById('saveImgBtn');
 const clearBtn = document.getElementById('clearBtn');
 const printArea = document.getElementById('printArea');
-
+// ---------- ইনিশিয়ালাইজ ----------
+updateCurrentDate(); // 🔥 পেজ লোড হলেই তারিখ আপডেট হবে
+render();
 // ---------- রেন্ডার ----------
 function render() {
   tableHeading.textContent = state.heading || 'খরচের হিসাব'; 
