@@ -13,7 +13,7 @@
     <!-- হেডার -->
     <header class="app-header no-print">
       <h1>📒 দৈনিক খরচের হিসাব</h1>
-      <p class="subtitle">প্রতিদিনের খরচ লিখুন, টোটাল অটো হবে</p>
+      <p class="subtitle">প্রতিদিনের খরচ লিখুন</p>
     </header>
 
     <!-- খরচের খাত (হেডিং) ইনপুট -->
@@ -38,7 +38,7 @@
         <thead>
           <tr>
             <th class="name-col">খরচের নাম</th>
-            <th class="amount-col">দাম (৳)</th>
+            <th class="amount-col">দাম</th>
             <th class="action-col no-print"></th>
           </tr>
         </thead>
@@ -46,9 +46,12 @@
           <!-- খরচের রো এখানে অটো যোগ হবে -->
         </tbody>
         <tfoot>
+          <!-- ========== নতুন আপডেট: সর্বমোট সেকশন ========== -->
           <tr class="total-row">
-            <td class="name-col">সর্বমোট</td>
-            <td id="totalAmount" class="amount-col">০</td>
+            <td class="name-col">
+              <span class="equals-sign">=</span> সর্বমোট
+            </td>
+            <td id="totalAmount" class="amount-col">৳ ০</td>
             <td class="action-col no-print"></td>
           </tr>
         </tfoot>
@@ -60,7 +63,7 @@
       <h3>➕ নতুন খরচ যোগ করুন</h3>
       <div class="add-row">
         <input type="text" id="itemName" placeholder="খরচের নাম (যেমন: সার)" />
-        <input type="number" id="itemAmount" placeholder="দাম (৳)" min="0" />
+        <input type="number" id="itemAmount" placeholder="দাম" min="0" />
         <button id="addBtn" class="btn btn-success">যোগ করুন</button>
       </div>
     </section>
@@ -73,7 +76,7 @@
     </section>
   </div>
 
-  <!-- html2canvas লাইব্রেরি (ইমেজ সেভ করার জন্য) -->
+  <!-- html2canvas লাইব্রেরি -->
   <script src="https://cdnjs.cloudflare.com/ajax/libs/html2canvas/1.4.1/html2canvas.min.js"></script>
   <script src="script.js"></script>
 </body>
