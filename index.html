@@ -5,8 +5,8 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>দৈনিক খরচের হিসাব</title>
   <link rel="preconnect" href="https://fonts.googleapis.com">
-<!-- 🔥 কালপুরুষ ফন্ট -->
-<link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
+  <!-- 🔥 কালপুরুষ ফন্ট -->
+  <link href="https://fonts.maateen.me/kalpurush/font.css" rel="stylesheet">
   <link rel="stylesheet" href="style.css" />
 </head>
 <body>
@@ -28,35 +28,30 @@
 
     <!-- প্রিন্টযোগ্য হিসাবের টেবিল -->
     <section id="printArea" class="print-area">
-      <!-- 🔥 এই লাইনটি নতুন যোগ করবেন -->
-<div id="currentDate" class="current-date">০১/০১/২০২৬ ইং</div>
+      <div id="currentDate" class="current-date">০১/০১/২০২৬ ইং</div>
       <h2 id="tableHeading" class="table-heading">ভুট্টা চাষের খরচ</h2>
 
       <table class="expense-table">
         <colgroup>
           <col class="col-name" />
           <col class="col-amount" />
-          <col class="col-action" />
+          <!-- 🔥 action-col বাদ দেওয়া হলো -->
         </colgroup>
         <thead>
           <tr>
             <th class="name-col">খরচের নাম</th>
             <th class="amount-col">দাম</th>
-            <th class="action-col no-print"></th>
           </tr>
         </thead>
         <tbody id="expenseBody">
           <!-- খরচের রো এখানে অটো যোগ হবে -->
         </tbody>
         <tfoot>
-          <!-- ========== নতুন আপডেট: সর্বমোট সেকশন ========== -->
           <tr class="total-row">
             <td class="name-col">
-               সর্বমোট
+              সর্বমোট <span class="equals-sign">=</span>
             </td>
-            
-            <td id="totalAmount" class="amount-col">০ টাকা</td>
-            <td class="action-col no-print"></td>
+            <td id="totalAmount" class="amount-col">০ ৳</td>
           </tr>
         </tfoot>
       </table>
