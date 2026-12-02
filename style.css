@@ -138,8 +138,9 @@ input:focus {
   table-layout: fixed;
 }
 
+/* 🔥 দামের ঘর বড় করা হলো যাতে "টাকা" ফিট হয় */
 .col-name   { width: auto; }
-.col-amount { width: 130px; }
+.col-amount { width: 160px; } /* আগে 130px ছিল */
 .col-action { width: 44px; }
 
 .expense-table th {
@@ -149,11 +150,14 @@ input:focus {
   text-align: left;
   font-weight: 600;
 }
+
+/* 🔥 লেখা সোজা করার জন্য padding-right যোগ করা হলো */
 .expense-table th.amount-col,
 .expense-table td.amount-col {
   text-align: right;
   font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
+  padding-right: 10px; /* ডান দিক থেকে একটু জায়গা ছাড়া হলো */
 }
 
 .expense-table td {
@@ -163,7 +167,6 @@ input:focus {
 .expense-table tbody tr:hover {
   background: #f1f8e9;
 }
-
 .total-row td {
   background: var(--total-bg);
   font-weight: 700;
