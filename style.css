@@ -151,30 +151,34 @@ input:focus {
   font-weight: 600;
 }
 
-/* 🔥 লেখা সোজা করার জন্য padding-right যোগ করা হলো */
+/* 🔥 দামের ঘরের স্টাইল */
 .expense-table th.amount-col,
 .expense-table td.amount-col {
   text-align: right;
-  font-variant-numeric: tabular-nums;
   letter-spacing: 0.5px;
-  padding-right: 10px; /* ডান দিক থেকে একটু জায়গা ছাড়া হলো */
+  padding-right: 10px;
+  white-space: nowrap; /* লেখা যাতে ভেঙে না যায় */
 }
 
-.expense-table td {
-  padding: 10px;
-  border-bottom: 1.5px solid #b0bec5;
+/* 🔥 সংখ্যাটাকে নির্দিষ্ট প্রস্থ দেওয়া হলো যাতে একদম সোজা থাকে */
+.amount-number {
+  display: inline-block;
+  width: 80px; /* সংখ্যার জন্য ফিক্সড জায়গা */
+  text-align: right;
 }
-.expense-table tbody tr:hover {
-  background: #f1f8e9;
-}
+
+/* সর্বমোট স্টাইল */
 .total-row td {
   background: var(--total-bg);
   font-weight: 700;
   font-size: 1.15rem;
   color: var(--primary-dark);
   border-top: 2px solid var(--primary);
-  border-bottom: none;
-  font-variant-numeric: tabular-nums;
+  border-bottom: 2px solid var(--primary); 
+  padding-top: 12px;
+  padding-bottom: 12px;
+  padding-right: 10px;
+  white-space: nowrap;
 }
 
 .delete-btn {
