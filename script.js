@@ -8,10 +8,17 @@ function toBanglaNumber(num) {
   return num.toString().replace(/\d/g, d => banglaDigits[d]);
 }
 
+// সংখ্যাকে টাকার ফরম্যাটে (কমা সহ) দেখানো
+function formatMoney(amount) {
+  const num = Number(amount) || 0;
+  const formatted = num.toLocaleString('en-IN');
+  return toBanglaNumber(formatted);
+}
+
 // 🔥 আজকের তারিখ বের করার ফাংশন (বাংলায়)
 function updateCurrentDate() {
   const dateEl = document.getElementById('currentDate');
-  if(!dateEl) return; // যদি এলিমেন্ট না থাকে তবে এরর দিবে না
+  if(!dateEl) return; 
   
   const today = new Date();
   const day = today.getDate();
@@ -22,21 +29,12 @@ function updateCurrentDate() {
   const bMonth = toBanglaNumber(month.toString().padStart(2, '0'));
   const bYear = toBanglaNumber(year);
 
-  // ফরম্যাট: ০২/১১/২০২৬ ইং
   dateEl.textContent = `${bDay}/${bMonth}/${bYear} ইং`;
 }
 
-// সংখ্যাকে টাকার ফরম্যাটে (কমা সহ) দেখানো
-function formatMoney(amount) {
-  const num = Number(amount) || 0;
-  const formatted = num.toLocaleString('en-IN');
-  return toBanglaNumber(formatted);
-}
-
 // ---------- State ----------
-// রিফ্রেশে ডেটা মুছে যাওয়ার জন্য হেডিং খালি করে দিলাম
 let state = {
-  heading: '', // আগে এখানে ডিফল্ট লেখা ছিল, সেটা মুছে দেওয়া হলো
+  heading: '',
   items: []
 };
 
@@ -53,9 +51,14 @@ const printBtn = document.getElementById('printBtn');
 const saveImgBtn = document.getElementById('saveImgBtn');
 const clearBtn = document.getElementById('clearBtn');
 const printArea = document.getElementById('printArea');
-// ---------- ইনিশিয়ালাইজ ----------
-updateCurrentDate(); // 🔥 পেজ লোড হলেই তারিখ আপডেট হবে
-render();
+
+// HTML escape (সিকিউরিটি)
+function escapeHtml(text) {
+  const div = document.createElement('div');
+  div.textContent = text;
+  return div.innerHTML;
+}
+
 // ---------- রেন্ডার ----------
 function render() {
   tableHeading.textContent = state.heading || 'খরচের হিসাব'; 
@@ -74,11 +77,11 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 এখানে দাম এবং ৳ চিহ্নকে আলাদা করা হয়েছে
+      // 🔥 দাম এবং ৳ চিহ্ন আলাদা করা হয়েছে যাতে সোজা থাকে
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
         <td class="amount-col">
-          <span class="amount-number">${formatMoney(item.amount)}</span> ৳
+          <span class="amount-number">${formatMoney(item.amount)}</span> <span class="currency-symbol">৳</span>
         </td>
         <td class="action-col no-print">
           <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
@@ -90,14 +93,8 @@ function render() {
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   
-  // 🔥 এখানে সর্বমোটের সংখ্যা এবং "টাকা" আলাদা করা হয়েছে
-  totalAmountEl.innerHTML = `<span class="amount-number">${formatMoney(total)}</span> টাকা`;
-}
-
-function escapeHtml(text) {
-  const div = document.createElement('div');
-  div.textContent = text;
-  return div.innerHTML;
+  // 🔥 সর্বমোটের ক্ষেত্রেও সংখ্যা এবং ৳ আলাদা করা হলো
+  totalAmountEl.innerHTML = `<span class="amount-number">${formatMoney(total)}</span> <span class="currency-symbol">৳</span>`;
 }
 
 // ---------- অ্যাকশন ----------
@@ -149,7 +146,7 @@ addBtn.addEventListener('click', function(e) {
   });
 });
 
-// 🔥 ডিলিট বাটনে (এখন ৳) ক্লিক করলে কনফার্মেশন চাইবে
+// 🔥 ডিলিট বাটনে ক্লিক করলে কনফার্মেশন চাইবে
 expenseBody.addEventListener('click', (e) => {
   if (e.target.classList.contains('delete-btn')) {
     const index = Number(e.target.dataset.index);
@@ -205,10 +202,11 @@ clearBtn.addEventListener('click', () => {
   if (state.items.length === 0 && !state.heading) return;
   if (confirm('সব খরচ মুছে ফেলবেন? এটি ফেরানো যাবে না।')) {
     state.items = [];
-    state.heading = ''; // হেডিংও মুছে যাবে
+    state.heading = ''; 
     render();
   }
 });
 
 // ---------- ইনিশিয়ালাইজ ----------
-render();
+updateCurrentDate(); // পেজ লোড হলেই তারিখ আপডেট হবে
+render(); // সবশেষে রেন্ডার হবে
