@@ -94,7 +94,7 @@ input:focus {
 .btn-success:hover { background: #1565c0; }
 .btn-print { background: #455a64; color: #fff; }
 .btn-print:hover { background: #37474f; }
-.btn-save { background: #f57c00; color: #fff; } /* নতুন সেভ ইমেজ বাটন */
+.btn-save { background: #f57c00; color: #fff; }
 .btn-save:hover { background: #ef6c00; }
 .btn-danger { background: #e53935; color: #fff; }
 .btn-danger:hover { background: #c62828; }
@@ -108,9 +108,9 @@ input:focus {
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
-/* 🔥 তারিখের স্টাইল (ডান দিকে) */
+/* তারিখের স্টাইল */
 .current-date {
-  text-align: right; /* ডান দিকে সরানো হলো */
+  text-align: right; 
   font-size: 1.05rem;
   font-weight: 600;
   color: #455a64;
@@ -138,9 +138,9 @@ input:focus {
   table-layout: fixed;
 }
 
-/* 🔥 দামের ঘর বড় করা হলো যাতে "টাকা" ফিট হয় */
+/* 🔥 দামের ঘর বড় করা হলো */
 .col-name   { width: auto; }
-.col-amount { width: 160px; } /* আগে 130px ছিল */
+.col-amount { width: 160px; } 
 .col-action { width: 44px; }
 
 .expense-table th {
@@ -154,28 +154,22 @@ input:focus {
 .expense-table th.amount-col,
 .expense-table td.amount-col {
   text-align: right;
-  white-space: nowrap; /* লেখা যাতে নিচে নেমে না যায় */
-  padding-right: 15px; /* ডান দিক থেকে একটু জায়গা রাখা হলো */
+  white-space: nowrap; 
+  padding-right: 15px; 
 }
 
-/* 🔥 সংখ্যার জন্য নির্দিষ্ট জায়গা, যাতে সব সংখ্যা একদম সোজা হয় */
+/* 🔥 সংখ্যাকে নির্দিষ্ট প্রস্থ দেওয়া হলো যাতে একদম সোজা থাকে */
 .amount-number {
   display: inline-block;
   width: 85px; 
   text-align: right;
 }
 
-/* 🔥 ডানদিকের চিহ্নটির জন্য নির্দিষ্ট জায়গা */
+/* 🔥 ডানদিকের ৳ চিহ্নের জন্য নির্দিষ্ট জায়গা */
 .currency-symbol {
   display: inline-block;
   width: 25px;
   text-align: left;
-}
-/* 🔥 সংখ্যাটাকে নির্দিষ্ট প্রস্থ দেওয়া হলো যাতে একদম সোজা থাকে */
-.amount-number {
-  display: inline-block;
-  width: 80px; /* সংখ্যার জন্য ফিক্সড জায়গা */
-  text-align: right;
 }
 
 /* সর্বমোট স্টাইল */
@@ -188,7 +182,7 @@ input:focus {
   border-bottom: 2px solid var(--primary); 
   padding-top: 12px;
   padding-bottom: 12px;
-  padding-right: 10px;
+  padding-right: 15px; /* 🔥 সংখ্যা সোজা করার জন্য padding ঠিক করা হলো */
   white-space: nowrap;
 }
 
@@ -237,26 +231,24 @@ input:focus {
   .add-row { flex-direction: column; }
   .heading-row { flex-direction: column; }
   .expense-table th, .expense-table td { padding: 8px 6px; font-size: 0.9rem; }
-  .col-amount { width: 100px; }
+  .col-amount { width: 120px; }
 }
 
-/* ============================================
 /* ============================================
    🖨️ প্রিন্টার স্টাইল (57mm)
    ============================================ */
 @media print {
-  /* পেজ সাইজ ৫৭মিমি এবং মার্জিন ০ করে দেওয়া হলো */
   @page {
     size: 57mm auto;
-    margin: 0; /* মার্জিন ০ না করলে পেপারের দুই পাশ কেটে যাবে */
+    margin: 0; 
   }
 
   body {
     background: #fff;
-    padding: 4mm 2mm; /* পেপারের ভেতরে একটু ফাঁকা জায়গা */
-    font-size: 10px; /* ফন্ট সাইজ ছোট করা হলো যাতে বড় না দেখায় */
+    padding: 4mm 2mm; 
+    font-size: 10px; 
     line-height: 1.2;
-    width: 57mm; /* জোর করে ৫৭মিমি সেট করা হলো */
+    width: 57mm; 
     margin: 0 auto;
   }
 
@@ -270,7 +262,14 @@ input:focus {
     border-radius: 0;
   }
 
-  /* হেডিং সেন্টার এবং বোল্ড */
+  .current-date {
+    font-size: 11px;
+    color: #000;
+    margin-bottom: 2px;
+    text-align: right; 
+    padding-right: 0;
+  }
+
   .table-heading {
     display: block !important;
     width: 100% !important;
@@ -290,9 +289,13 @@ input:focus {
     border-collapse: collapse;
   }
   
-  /* কলাম প্রস্থ - দাম এবং ডিলিট বাটনের জায়গা */
+  /* ৫৭মিমি পেপারে ফিট হওয়ার জন্য জায়গা কমিয়ে দেওয়া হলো */
   .col-amount { width: 60px !important; } 
   .col-action { display: none !important; width: 0 !important; }
+
+  /* প্রিন্টে সংখ্যা সোজা করার জন্য */
+  .amount-number { width: 40px !important; }
+  .currency-symbol { width: 15px !important; }
 
   .expense-table th {
     background: #fff !important;
@@ -304,10 +307,9 @@ input:focus {
 
   .expense-table td {
     padding: 3px 2px;
-    border-bottom: 1px dashed #555; /* খাতার মতো হালকা ড্যাশ দাগ */
+    border-bottom: 1px dashed #555; 
   }
 
-  /* সর্বমোট রো */
   .total-row td {
     background: #fff !important;
     font-size: 11px !important;
@@ -316,5 +318,6 @@ input:focus {
     border-top: 1.5px solid #000;
     border-bottom: 1.5px solid #000;
     padding: 4px 2px;
+    padding-right: 2px;
   }
 }
