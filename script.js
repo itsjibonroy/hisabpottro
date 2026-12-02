@@ -8,6 +8,24 @@ function toBanglaNumber(num) {
   return num.toString().replace(/\d/g, d => banglaDigits[d]);
 }
 
+// 🔥 আজকের তারিখ বের করার ফাংশন (বাংলায়)
+function updateCurrentDate() {
+  const dateEl = document.getElementById('currentDate');
+  if(!dateEl) return; // যদি এলিমেন্ট না থাকে তবে এরর দিবে না
+  
+  const today = new Date();
+  const day = today.getDate();
+  const month = today.getMonth() + 1;
+  const year = today.getFullYear();
+
+  const bDay = toBanglaNumber(day.toString().padStart(2, '0'));
+  const bMonth = toBanglaNumber(month.toString().padStart(2, '0'));
+  const bYear = toBanglaNumber(year);
+
+  // ফরম্যাট: ০২/১১/২০২৬ ইং
+  dateEl.textContent = `${bDay}/${bMonth}/${bYear} ইং`;
+}
+
 // সংখ্যাকে টাকার ফরম্যাটে (কমা সহ) দেখানো
 function formatMoney(amount) {
   const num = Number(amount) || 0;
