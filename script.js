@@ -53,10 +53,10 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 দামের আগে ৳ বসানো হয়েছে
+      // 🔥 দামের শেষে ৳ বসানো হলো
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
-        <td class="amount-col">৳ ${formatMoney(item.amount)}</td>
+        <td class="amount-col">${formatMoney(item.amount)} ৳</td>
         <td class="action-col no-print">
           <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
         </td>
@@ -66,8 +66,9 @@ function render() {
   }
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-  // 🔥 সর্বমোটের আগে ৳ বসানো হয়েছে
-  totalAmountEl.textContent = `৳ ${formatMoney(total)}`;
+  
+  // 🔥 সর্বমোটের দামের শেষে ৳ বসানো হলো
+  totalAmountEl.textContent = `${formatMoney(total)} ৳`;
 }
 
 function escapeHtml(text) {
