@@ -94,6 +94,8 @@ input:focus {
 .btn-success:hover { background: #1565c0; }
 .btn-print { background: #455a64; color: #fff; }
 .btn-print:hover { background: #37474f; }
+.btn-save { background: #f57c00; color: #fff; } /* নতুন সেভ ইমেজ বাটন */
+.btn-save:hover { background: #ef6c00; }
 .btn-danger { background: #e53935; color: #fff; }
 .btn-danger:hover { background: #c62828; }
 
@@ -106,22 +108,19 @@ input:focus {
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
-/* ============================================
-   🔥 হেডিং — বোল্ড + সেন্টার (জোর করে)
-   ============================================ */
+/* হেডিং — বোল্ড + সেন্টার */
 .table-heading {
   display: block;
   width: 100%;
-  text-align: center !important;       /* ← সেন্টার */
+  text-align: center !important;
   font-size: 1.35rem;
-  font-weight: 800 !important;          /* ← বোল্ড */
+  font-weight: 800 !important;
   color: var(--primary-dark);
   margin: 0 0 14px 0;
   padding-bottom: 10px;
   border-bottom: 2px solid var(--primary);
 }
 
-/* টেবিল লেআউট ফিক্সড — কলাম প্রস্থ স্থির থাকবে */
 .expense-table {
   width: 100%;
   border-collapse: collapse;
@@ -129,7 +128,6 @@ input:focus {
   table-layout: fixed;
 }
 
-/* কলাম প্রস্থ */
 .col-name   { width: auto; }
 .col-amount { width: 130px; }
 .col-action { width: 44px; }
@@ -150,13 +148,12 @@ input:focus {
 
 .expense-table td {
   padding: 10px;
-  border-bottom: 1.5px solid #b0bec5;   /* ← প্রতিটা খরচের নিচে স্পষ্ট বর্ডার */
+  border-bottom: 1.5px solid #b0bec5;
 }
 .expense-table tbody tr:hover {
   background: #f1f8e9;
 }
 
-/* মোট রো — দাম কলামের সাথে সোজা মিলবে */
 .total-row td {
   background: var(--total-bg);
   font-weight: 700;
@@ -167,7 +164,6 @@ input:focus {
   font-variant-numeric: tabular-nums;
 }
 
-/* ডিলিট বাটন (ছোট) */
 .delete-btn {
   background: transparent;
   border: none;
@@ -217,11 +213,11 @@ input:focus {
 }
 
 /* ============================================
-   🖨️ থার্মাল / POS প্রিন্টার স্টাইল (57mm)
+   🖨️ প্রিন্টার স্টাইল (57mm)
    ============================================ */
 @media print {
   @page {
-    size: 57mm auto;   /* ← ৫৭mm POS প্রিন্টার */
+    size: 57mm auto;
     margin: 2mm;
   }
 
@@ -233,7 +229,6 @@ input:focus {
   }
 
   .no-print { display: none !important; }
-
   .app { max-width: 100%; }
 
   .print-area {
@@ -243,7 +238,6 @@ input:focus {
     border-radius: 0;
   }
 
-  /* 🔥 প্রিন্টে হেডিং — বোল্ড + সেন্টার */
   .table-heading {
     display: block !important;
     width: 100% !important;
@@ -256,7 +250,6 @@ input:focus {
     padding-bottom: 4px;
   }
 
-  /* প্রিন্টে কলাম প্রস্থ স্থির */
   .expense-table {
     font-size: 11px;
     table-layout: fixed;
@@ -292,6 +285,5 @@ input:focus {
     font-variant-numeric: tabular-nums;
   }
 
-  /* প্রিন্টে ডিলিট কলাম লুকানো */
   .action-col { display: none; }
 }
