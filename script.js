@@ -74,10 +74,12 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 খরচের দামের শেষে ৳ চিহ্ন
+      // 🔥 এখানে দাম এবং ৳ চিহ্নকে আলাদা করা হয়েছে
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
-        <td class="amount-col">${formatMoney(item.amount)} ৳</td>
+        <td class="amount-col">
+          <span class="amount-number">${formatMoney(item.amount)}</span> ৳
+        </td>
         <td class="action-col no-print">
           <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
         </td>
@@ -88,8 +90,8 @@ function render() {
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
   
-  // 🔥 শুধু সর্বমোটের শেষে "টাকা" লেখা থাকবে
-  totalAmountEl.textContent = `${formatMoney(total)} টাকা`;
+  // 🔥 এখানে সর্বমোটের সংখ্যা এবং "টাকা" আলাদা করা হয়েছে
+  totalAmountEl.innerHTML = `<span class="amount-number">${formatMoney(total)}</span> টাকা`;
 }
 
 function escapeHtml(text) {
