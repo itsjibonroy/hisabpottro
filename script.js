@@ -16,9 +16,9 @@ function formatMoney(amount) {
 }
 
 // ---------- State ----------
-// রিফ্রেশে ডেটা মুছে যাওয়ার জন্য localStorage আর ব্যবহার করছি না
+// রিফ্রেশে ডেটা মুছে যাওয়ার জন্য হেডিং খালি করে দিলাম
 let state = {
-  heading: 'ভুট্টা চাষের খরচ',
+  heading: '', // আগে এখানে ডিফল্ট লেখা ছিল, সেটা মুছে দেওয়া হলো
   items: []
 };
 
@@ -38,7 +38,8 @@ const printArea = document.getElementById('printArea');
 
 // ---------- রেন্ডার ----------
 function render() {
-  tableHeading.textContent = state.heading || 'খরচের হিসাব';
+  // হেডিং না থাকলে প্লেসহোল্ডার দেখাবে
+  tableHeading.textContent = state.heading || 'খরচের হিসাব'; 
   headingInput.value = state.heading || '';
 
   expenseBody.innerHTML = '';
@@ -54,11 +55,12 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
+      // 🔥 X এর বদলে ৳ চিহ্ন দেওয়া হলো
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
         <td class="amount-col">${formatMoney(item.amount)}</td>
         <td class="action-col no-print">
-          <button class="delete-btn" data-index="${index}" title="মুছুন">✕</button>
+          <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
         </td>
       `;
       expenseBody.appendChild(tr);
@@ -124,6 +126,7 @@ addBtn.addEventListener('click', function(e) {
   });
 });
 
+// 🔥 ডিলিট বাটনে (এখন ৳) ক্লিক করলে কনফার্মেশন চাইবে
 expenseBody.addEventListener('click', (e) => {
   if (e.target.classList.contains('delete-btn')) {
     const index = Number(e.target.dataset.index);
@@ -143,33 +146,27 @@ printBtn.addEventListener('click', () => {
   window.print();
 });
 
-// 🔥 সেভ ইমেজ (JPG)
+// সেভ ইমেজ (JPG)
 saveImgBtn.addEventListener('click', () => {
   if (state.items.length === 0) {
     alert('প্রথমে কিছু খরচ যোগ করুন');
     return;
   }
 
-  // বাটনের টেক্সট পরিবর্তন (লোডিং অবস্থা দেখানোর জন্য)
   const originalText = saveImgBtn.innerHTML;
   saveImgBtn.innerHTML = '⏳ সেভ হচ্ছে...';
   saveImgBtn.disabled = true;
 
-  // html2canvas দিয়ে ছবি তৈরি
   html2canvas(printArea, {
-    scale: 2, // রেজোলিউশন ভালো হওয়ার জন্য
-    backgroundColor: '#ffffff' // সাদা ব্যাকগ্রাউন্ড
+    scale: 2,
+    backgroundColor: '#ffffff'
   }).then(canvas => {
-    // ছবিকে JPG ফরম্যাটে কনভার্ট করা
     const imgData = canvas.toDataURL('image/jpeg', 0.9);
-    
-    // ডাউনলোড লিংক তৈরি
     const link = document.createElement('a');
-    link.download = `hisab_${new Date().getTime()}.jpg`; // ফাইলের নাম
+    link.download = `hisab_${new Date().getTime()}.jpg`;
     link.href = imgData;
     link.click();
 
-    // বাটন আগের অবস্থায় ফিরিয়ে আনা
     saveImgBtn.innerHTML = originalText;
     saveImgBtn.disabled = false;
   }).catch(err => {
@@ -182,13 +179,13 @@ saveImgBtn.addEventListener('click', () => {
 
 // সব মুছুন
 clearBtn.addEventListener('click', () => {
-  if (state.items.length === 0) return;
+  if (state.items.length === 0 && !state.heading) return;
   if (confirm('সব খরচ মুছে ফেলবেন? এটি ফেরানো যাবে না।')) {
     state.items = [];
+    state.heading = ''; // হেডিংও মুছে যাবে
     render();
   }
 });
 
 // ---------- ইনিশিয়ালাইজ ----------
-// localStorage লোড করার কোড সরিয়ে দেওয়া হয়েছে। তাই রিফ্রেশ দিলে ডেটা মুছে যাবে।
 render();
