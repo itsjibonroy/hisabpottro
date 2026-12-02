@@ -16,9 +16,8 @@ function formatMoney(amount) {
 }
 
 // ---------- State ----------
-// রিফ্রেশে ডেটা মুছে যাওয়ার জন্য হেডিং খালি করে দিলাম
 let state = {
-  heading: '', // আগে এখানে ডিফল্ট লেখা ছিল, সেটা মুছে দেওয়া হলো
+  heading: '', // রিফ্রেশে মুছে যাবে
   items: []
 };
 
@@ -38,7 +37,6 @@ const printArea = document.getElementById('printArea');
 
 // ---------- রেন্ডার ----------
 function render() {
-  // হেডিং না থাকলে প্লেসহোল্ডার দেখাবে
   tableHeading.textContent = state.heading || 'খরচের হিসাব'; 
   headingInput.value = state.heading || '';
 
@@ -55,10 +53,10 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 X এর বদলে ৳ চিহ্ন দেওয়া হলো
+      // 🔥 দামের আগে ৳ বসানো হয়েছে
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
-        <td class="amount-col">${formatMoney(item.amount)}</td>
+        <td class="amount-col">৳ ${formatMoney(item.amount)}</td>
         <td class="action-col no-print">
           <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
         </td>
@@ -68,7 +66,8 @@ function render() {
   }
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-  totalAmountEl.textContent = formatMoney(total);
+  // 🔥 সর্বমোটের আগে ৳ বসানো হয়েছে
+  totalAmountEl.textContent = `৳ ${formatMoney(total)}`;
 }
 
 function escapeHtml(text) {
@@ -126,7 +125,7 @@ addBtn.addEventListener('click', function(e) {
   });
 });
 
-// 🔥 ডিলিট বাটনে (এখন ৳) ক্লিক করলে কনফার্মেশন চাইবে
+// ডিলিট বাটন লজিক
 expenseBody.addEventListener('click', (e) => {
   if (e.target.classList.contains('delete-btn')) {
     const index = Number(e.target.dataset.index);
@@ -182,7 +181,7 @@ clearBtn.addEventListener('click', () => {
   if (state.items.length === 0 && !state.heading) return;
   if (confirm('সব খরচ মুছে ফেলবেন? এটি ফেরানো যাবে না।')) {
     state.items = [];
-    state.heading = ''; // হেডিংও মুছে যাবে
+    state.heading = '';
     render();
   }
 });
