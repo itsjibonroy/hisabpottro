@@ -38,7 +38,6 @@ const printArea = document.getElementById('printArea');
 
 // ---------- রেন্ডার ----------
 function render() {
-  // হেডিং না থাকলে প্লেসহোল্ডার দেখাবে
   tableHeading.textContent = state.heading || 'খরচের হিসাব'; 
   headingInput.value = state.heading || '';
 
@@ -55,10 +54,10 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 X এর বদলে ৳ চিহ্ন দেওয়া হলো
+      // 🔥 খরচের দামের শেষে ৳ চিহ্ন
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
-        <td class="amount-col">${formatMoney(item.amount)}</td>
+        <td class="amount-col">${formatMoney(item.amount)} ৳</td>
         <td class="action-col no-print">
           <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
         </td>
@@ -68,7 +67,9 @@ function render() {
   }
 
   const total = state.items.reduce((sum, item) => sum + (Number(item.amount) || 0), 0);
-  totalAmountEl.textContent = formatMoney(total);
+  
+  // 🔥 শুধু সর্বমোটের শেষে "টাকা" লেখা থাকবে
+  totalAmountEl.textContent = `${formatMoney(total)} টাকা`;
 }
 
 function escapeHtml(text) {
