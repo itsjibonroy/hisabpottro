@@ -16,28 +16,11 @@ function formatMoney(amount) {
 }
 
 // ---------- State ----------
-const STORAGE_KEY = 'expenseTrackerData';
-
+// রিফ্রেশে ডেটা মুছে যাওয়ার জন্য localStorage আর ব্যবহার করছি না
 let state = {
   heading: 'ভুট্টা চাষের খরচ',
   items: []
 };
-
-function loadData() {
-  const saved = localStorage.getItem(STORAGE_KEY);
-  if (saved) {
-    try {
-      state = JSON.parse(saved);
-      if (!state.items) state.items = [];
-    } catch (e) {
-      console.warn('ডেটা লোড ব্যর্থ:', e);
-    }
-  }
-}
-
-function saveData() {
-  localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
-}
 
 // ---------- DOM ----------
 const headingInput = document.getElementById('headingInput');
@@ -49,7 +32,9 @@ const itemName = document.getElementById('itemName');
 const itemAmount = document.getElementById('itemAmount');
 const addBtn = document.getElementById('addBtn');
 const printBtn = document.getElementById('printBtn');
+const saveImgBtn = document.getElementById('saveImgBtn');
 const clearBtn = document.getElementById('clearBtn');
+const printArea = document.getElementById('printArea');
 
 // ---------- রেন্ডার ----------
 function render() {
@@ -98,15 +83,11 @@ setHeadingBtn.addEventListener('click', () => {
     return;
   }
   state.heading = val;
-  saveData();
   render();
 });
 
-// 🔥 নতুন খরচ যোগ করার ফাংশন (আরও শক্তিশালী করা হয়েছে)
 function addItem() {
   const name = itemName.value.trim();
-  
-  // ইনপুট ভ্যালু থেকে কমা (,) সরিয়ে নেওয়া হচ্ছে (যদি কেউ ৩,৪০০ লেখে)
   let amountStr = itemAmount.value.replace(/,/g, '');
   const amount = parseFloat(amountStr);
 
@@ -121,24 +102,19 @@ function addItem() {
     return;
   }
 
-  // ডেটা যোগ করা
   state.items.push({ name, amount });
-  saveData();
   render();
 
-  // ফর্ম খালি করা
   itemName.value = '';
   itemAmount.value = '';
   itemName.focus();
 }
 
-// বাটনে ক্লিক করলে যাতে কাজ করে
 addBtn.addEventListener('click', function(e) {
-  e.preventDefault(); // পেজ রিফ্রেশ হওয়া আটকায়
+  e.preventDefault();
   addItem();
 });
 
-// Enter চাপলে যাতে কাজ করে
 [itemName, itemAmount].forEach(input => {
   input.addEventListener('keydown', (e) => {
     if (e.key === 'Enter') {
@@ -148,13 +124,11 @@ addBtn.addEventListener('click', function(e) {
   });
 });
 
-// ডিলিট বাটন
 expenseBody.addEventListener('click', (e) => {
   if (e.target.classList.contains('delete-btn')) {
     const index = Number(e.target.dataset.index);
     if (confirm(`"${state.items[index].name}" মুছে ফেলবেন?`)) {
       state.items.splice(index, 1);
-      saveData();
       render();
     }
   }
@@ -169,16 +143,52 @@ printBtn.addEventListener('click', () => {
   window.print();
 });
 
+// 🔥 সেভ ইমেজ (JPG)
+saveImgBtn.addEventListener('click', () => {
+  if (state.items.length === 0) {
+    alert('প্রথমে কিছু খরচ যোগ করুন');
+    return;
+  }
+
+  // বাটনের টেক্সট পরিবর্তন (লোডিং অবস্থা দেখানোর জন্য)
+  const originalText = saveImgBtn.innerHTML;
+  saveImgBtn.innerHTML = '⏳ সেভ হচ্ছে...';
+  saveImgBtn.disabled = true;
+
+  // html2canvas দিয়ে ছবি তৈরি
+  html2canvas(printArea, {
+    scale: 2, // রেজোলিউশন ভালো হওয়ার জন্য
+    backgroundColor: '#ffffff' // সাদা ব্যাকগ্রাউন্ড
+  }).then(canvas => {
+    // ছবিকে JPG ফরম্যাটে কনভার্ট করা
+    const imgData = canvas.toDataURL('image/jpeg', 0.9);
+    
+    // ডাউনলোড লিংক তৈরি
+    const link = document.createElement('a');
+    link.download = `hisab_${new Date().getTime()}.jpg`; // ফাইলের নাম
+    link.href = imgData;
+    link.click();
+
+    // বাটন আগের অবস্থায় ফিরিয়ে আনা
+    saveImgBtn.innerHTML = originalText;
+    saveImgBtn.disabled = false;
+  }).catch(err => {
+    console.error('ছবি তৈরি করতে সমস্যা হয়েছে:', err);
+    alert('দুঃখিত, ছবি সেভ করা যায়নি। আবার চেষ্টা করুন।');
+    saveImgBtn.innerHTML = originalText;
+    saveImgBtn.disabled = false;
+  });
+});
+
 // সব মুছুন
 clearBtn.addEventListener('click', () => {
   if (state.items.length === 0) return;
   if (confirm('সব খরচ মুছে ফেলবেন? এটি ফেরানো যাবে না।')) {
     state.items = [];
-    saveData();
     render();
   }
 });
 
 // ---------- ইনিশিয়ালাইজ ----------
-loadData();
+// localStorage লোড করার কোড সরিয়ে দেওয়া হয়েছে। তাই রিফ্রেশ দিলে ডেটা মুছে যাবে।
 render();
