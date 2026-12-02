@@ -67,9 +67,10 @@ function render() {
   expenseBody.innerHTML = '';
 
   if (state.items.length === 0) {
+    // colspan=2 করা হলো কারণ এখন আর ৩টি কলাম নেই
     expenseBody.innerHTML = `
       <tr>
-        <td colspan="3" style="text-align:center;color:#90a4ae;padding:16px;">
+        <td colspan="2" style="text-align:center;color:#90a4ae;padding:16px;">
           এখনো কোনো খরচ যোগ করা হয়নি
         </td>
       </tr>
@@ -77,14 +78,11 @@ function render() {
   } else {
     state.items.forEach((item, index) => {
       const tr = document.createElement('tr');
-      // 🔥 দাম এবং ৳ চিহ্ন আলাদা করা হয়েছে যাতে সোজা থাকে
+      // 🔥 ডিলিট বাটনের td বাদ দেওয়া হলো
       tr.innerHTML = `
         <td class="name-col">${escapeHtml(item.name)}</td>
         <td class="amount-col">
           <span class="amount-number">${formatMoney(item.amount)}</span> <span class="currency-symbol">৳</span>
-        </td>
-        <td class="action-col no-print">
-          <button class="delete-btn" data-index="${index}" title="মুছুন">৳</button>
         </td>
       `;
       expenseBody.appendChild(tr);
@@ -146,16 +144,7 @@ addBtn.addEventListener('click', function(e) {
   });
 });
 
-// 🔥 ডিলিট বাটনে ক্লিক করলে কনফার্মেশন চাইবে
-expenseBody.addEventListener('click', (e) => {
-  if (e.target.classList.contains('delete-btn')) {
-    const index = Number(e.target.dataset.index);
-    if (confirm(`"${state.items[index].name}" মুছে ফেলবেন?`)) {
-      state.items.splice(index, 1);
-      render();
-    }
-  }
-});
+// 🔥 ডিলিট বাটন লজিক মুছে ফেলা হলো (expenseBody.addEventListener)
 
 // প্রিন্ট
 printBtn.addEventListener('click', () => {
