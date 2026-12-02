@@ -108,6 +108,16 @@ input:focus {
   box-shadow: 0 1px 4px rgba(0,0,0,0.06);
 }
 
+/* 🔥 তারিখের স্টাইল (ডান দিকে) */
+.current-date {
+  text-align: right; /* ডান দিকে সরানো হলো */
+  font-size: 1.05rem;
+  font-weight: 600;
+  color: #455a64;
+  margin-bottom: 5px;
+  padding-right: 5px;
+}
+
 /* হেডিং — বোল্ড + সেন্টার */
 .table-heading {
   display: block;
