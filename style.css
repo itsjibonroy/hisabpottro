@@ -164,16 +164,21 @@ input:focus {
   font-variant-numeric: tabular-nums;
 }
 
+/* 🔥 ৳ চিহ্নের ডিলিট বাটন স্টাইল */
 .delete-btn {
   background: transparent;
   border: none;
-  color: #e53935;
-  font-size: 1.1rem;
+  color: #d32f2f;
+  font-size: 1.2rem;
+  font-weight: bold;
   cursor: pointer;
   padding: 4px 8px;
   border-radius: 6px;
+  transition: background 0.2s;
 }
-.delete-btn:hover { background: #ffebee; }
+.delete-btn:hover { 
+  background: #ffebee; 
+}
 
 /* ---------- যোগ করুন সেকশন ---------- */
 .add-section {
